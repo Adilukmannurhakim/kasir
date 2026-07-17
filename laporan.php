@@ -4,7 +4,7 @@ if ($_SESSION['status'] != "login") {
     header("Location: login.php");
     exit;
 }
-include 'koneksi.php';
+include 'config/koneksi.php';
 
 // Ambil semua data transaksi, diurutkan dari yang paling baru
 $query = "SELECT * FROM transaksi ORDER BY tanggal_transaksi DESC";
@@ -22,6 +22,8 @@ $total_pendapatan = $row_total['total_pendapatan'] ?? 0;
 <head>
     <meta charset="UTF-8">
     <title>Laporan Penjualan - Aplikasi Kasir</title>
+    <!-- 🌟 TAMBAHKAN BARIS INI UNTUK MENGGANTI LOGO XAMPP -->
+    <link rel="icon" type="image/png" href="assets/image.png">
     <style>
         body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
         .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }

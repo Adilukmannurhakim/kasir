@@ -7,7 +7,7 @@ if ($_SESSION['status'] != "login") {
     exit;
 }
 
-include 'koneksi.php';
+include 'config/koneksi.php';
 
 // --- 1. AMBIL DATA UNTUK GRAFIK (7 Hari Terakhir) ---
 $tanggal_list = [];
@@ -60,6 +60,7 @@ $transaksi_hari_ini = $r_trans_today['total'] ?? 0;
     <title>Dashboard - Aplikasi Kasir Modern</title>
     
     <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="icon" type="image/png" href="assets/image.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -330,18 +331,30 @@ $transaksi_hari_ini = $r_trans_today['total'] ?? 0;
     <!-- 3. Navigasi Menu Utama -->
     <div class="menu-grid">
         
-        <!-- HANYA ADMIN YANG BISA LIHAT KELOLA PRODUK -->
-        <?php if ($_SESSION['role'] == 'admin') { ?>
-        <a href="produk.php" class="menu-card produk">
-            <div class="menu-icon-wrapper">
-                <i class="fa-solid fa-boxes-stacked"></i>
+        <!-- Menu Kelola User (Hanya muncul jika yang login adalah Admin) -->
+        <?php if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') { ?>
+        <a href="views/user.php" class="menu-card" style="border-left: 4px solid var(--primary);">
+            <div class="menu-icon-wrapper" style="background: #e0e7ff; color: var(--primary);">
+                <i class="fa-solid fa-users-gear"></i>
             </div>
             <div class="menu-text">
-                <h3>Kelola Produk</h3>
-                <p>Update stok & tambah produk baru</p>
+                <h3>Kelola User</h3>
+                <p>Atur akun Kasir & Administrator</p>
             </div>
         </a>
         <?php } ?>
+
+        <!-- ... Menu Produk, Transaksi, dan Laporan tetap seperti kemarin ... -->
+         <!-- 🌟 MENU KELOLA PRODUK (Sudah diarahkan ke folder views/) -->
+        <a href="views/produk.php" class="menu-card" style="border-left: 4px solid #f59e0b;">
+            <div class="menu-icon-wrapper" style="background: #fef3c7; color: #d97706;">
+                <i class="fa-solid fa-box"></i>
+            </div>
+            <div class="menu-text">
+                <h3>Kelola Produk</h3>
+                <p>Atur data barang, stok, dan harga</p>
+            </div>
+        </a>
 
         <!-- ADMIN DAN KASIR BISA MELAKUKAN TRANSAKSI -->
         <a href="transaksi.php" class="menu-card transaksi">
@@ -355,7 +368,8 @@ $transaksi_hari_ini = $r_trans_today['total'] ?? 0;
         </a>
 
         <!-- HANYA ADMIN YANG BISA LIHAT LAPORAN PENJUALAN -->
-        <?php if ($_SESSION['role'] == 'admin') { ?>
+        <?php
+        if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') { ?>
         <a href="laporan.php" class="menu-card laporan">
             <div class="menu-icon-wrapper">
                 <i class="fa-solid fa-chart-line"></i>

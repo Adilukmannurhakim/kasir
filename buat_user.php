@@ -1,5 +1,5 @@
 <?php
-include 'koneksi.php';
+include 'config/koneksi.php';
 
 // Menghapus data user lama agar bersih
 mysqli_query($koneksi, "TRUNCATE TABLE users");

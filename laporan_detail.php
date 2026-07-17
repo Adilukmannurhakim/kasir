@@ -4,7 +4,7 @@ if ($_SESSION['status'] != "login") {
     header("Location: login.php");
     exit;
 }
-include 'koneksi.php';
+include 'config/koneksi.php';
 
 if (!isset($_GET['id'])) {
     header("Location: laporan.php");
@@ -36,6 +36,7 @@ $result_detail = mysqli_query($koneksi, $query_detail);
 <head>
     <meta charset="UTF-8">
     <title>Detail Transaksi #<?php echo $id_transaksi; ?></title>
+    <link rel="icon" type="image/png" href="assets/image.png">
     <style>
         body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
         .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 700px; margin: auto; }

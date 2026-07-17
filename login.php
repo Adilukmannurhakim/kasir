@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'koneksi.php';
+include 'config/koneksi.php';
 
 // Jika user SUDAH login dan mencoba membuka halaman login lagi, langsung lempar ke dashboard
 if (isset($_SESSION['status']) && $_SESSION['status'] == "login") {
@@ -61,6 +61,7 @@ if (isset($_POST['login'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Aplikasi Kasir</title>
+    <link rel="icon" type="image/png" href="assets/image.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -149,7 +150,7 @@ if (isset($_POST['login'])) {
         </div>
     <?php } ?>
 
-    <form action="" method="POST">
+    <form action="proses/proses_login.php" method="POST">
         <div class="form-group">
             <label for="username">Username</label>
             <input type="text" id="username" name="username" required autocomplete="off">

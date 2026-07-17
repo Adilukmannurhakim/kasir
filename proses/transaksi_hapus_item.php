@@ -8,6 +8,6 @@ if (isset($_GET['id'])) {
     unset($_SESSION['keranjang'][$id]);
 }
 
-header("Location: transaksi.php");
+header("Location: ../transaksi.php");
 exit;
 ?>

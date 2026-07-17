@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'koneksi.php';
+include '../config/koneksi.php';
 
 if (isset($_POST['tambah'])) {
     $id_produk = $_POST['id_produk'];
@@ -40,7 +40,7 @@ if (isset($_POST['tambah'])) {
         }
     }
     
-    header("Location: transaksi.php");
+    header("Location: ../transaksi.php");
     exit;
 }
 ?>

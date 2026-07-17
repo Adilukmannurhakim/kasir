@@ -14,7 +14,7 @@ if ($_SESSION['role'] != "admin") {
     exit;
 }
 
-include 'koneksi.php';
+include '../config/koneksi.php';
 // ... sisa kode ke bawah tetap sama ...
 // Ambil semua data produk dari database, diurutkan dari yang terbaru dimasukkan
 $query = "SELECT * FROM produk ORDER BY id_produk DESC";
@@ -54,7 +54,7 @@ $result = mysqli_query($koneksi, $query);
     <h2>Daftar Produk Kasir</h2>
     
     <!-- Navigasi tombol -->
-    <a href="dashboard.php" class="btn btn-secondary">⬅️ Kembali ke Dashboard</a>
+    <a href="../dashboard.php" class="btn btn-secondary">⬅️ Kembali ke Dashboard</a>
     <a href="produk_tambah.php" class="btn btn-primary">➕ Tambah Produk Baru</a>
 
     <table>
